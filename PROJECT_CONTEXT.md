@@ -310,24 +310,24 @@ Flutter terminal üzerinden çalışırken:
 - [x] main.dart yapılandırması
 - [x] app.dart yapılandırması
 - [x] Git yapılandırması ve ilk commit
-- [ ] Dart syntax
-- [ ] Değişkenler ve veri tipleri
-- [ ] Fonksiyonlar
-- [ ] List, Set, Map
-- [ ] Null Safety
-- [ ] StatelessWidget
-- [ ] StatefulWidget
-- [ ] MaterialApp
-- [ ] Scaffold
-- [ ] Widget ağacı
-- [ ] BuildContext
-- [ ] Text ve Container
-- [ ] Row ve Column
-- [ ] Padding ve Margin
-- [ ] Expanded ve Align
-- [ ] Card ve ListTile
-- [ ] Butonlar ve ikonlar
-- [ ] Material Design 3 tema yapılandırması
+- [x] Dart syntax
+- [x] Değişkenler ve veri tipleri
+- [x] Fonksiyonlar
+- [x] List, Set, Map
+- [x] Null Safety
+- [x] StatelessWidget
+- [x] StatefulWidget
+- [x] MaterialApp
+- [x] Scaffold
+- [x] Widget ağacı
+- [x] BuildContext
+- [x] Text ve Container
+- [x] Row ve Column
+- [x] Padding ve Margin
+- [x] Expanded ve Align
+- [x] Card ve ListTile
+- [x] Butonlar ve ikonlar
+- [x] Material Design 3 tema yapılandırması
 
 ### Aşama 3 — Sayfalar ve Navigasyon
 
@@ -413,7 +413,18 @@ Son güncelleme 12.12.2026
 - Aşama 2.2 kapsamında yerel main dalı oluşturuldu. GitHub bağlantısı ve push teslim aşamasına bırakıldı.
 - git check-ignore ile .env, imzalama dosyaları ve servis hesabı örneklerinin dışlandığı, .env.example ve assets/data/products.json yollarının izlenebilir olduğu doğrulandı.
 
-Sıradaki konu Dart söz dizimi. Flutter mimarisi ve widget kavramlarının öğrenilmesi henüz doğrulanmadı.
+- Aşama 2.3 kapsamında test/dart_basics_test.dart içinde fiyat, kategori ve stok örnekleriyle Dart temelleri işlendi. Üç eğitim testi ve mevcut widget testi geçti. Analizde önceki iki Material bildirimi devam ediyor.
+
+- Aşama 2.4 kapsamında NovaShopApp, ProductQuantityScreen ekranını açıyor. Kulaklık adedi setState ile güncelleniyor ve en az 1 olarak tutuluyor. Örnek ekran yerel ürün verisine veya sepete bağlı değil.
+- Beş test geçti. Analizde flutter/material.dart için üç bilgi bildirimi var. Debug uygulaması emulator-5554 üzerinde başlatıldı. Düğme davranışları widget testiyle doğrulandı.
+
+- Aşama 2.5 kapsamında ürün kartında kategori, açıklama, birim fiyat, stok sınırı, toplam ve geçici sepet mesajı uygulandı. Eğitim verileri sabit. Sepet kaydı yapılmıyor.
+- 320 × 480 ekran testi dahil altı test geçti. Analizde üç Material bildirimi sürüyor. Debug uygulaması emulator-5554 üzerinde başlatıldı.
+
+- Aşama 2.6 kapsamında lib/core/theme/app_theme.dart içinde indigo tabanlı açık ve koyu temalar tanımlandı. Uygulama sistem tercihini izliyor.
+- Yedi test geçti. Widget testinde tema değiştiğinde adet ve toplam korundu. Analizde dört Material bildirimi sürüyor. Debug uygulaması emulator-5554 üzerinde başlatıldı.
+
+Sıradaki konu Aşama 3 kapsamında ekranların oluşturulması ve navigasyon. Eğitim maddelerindeki işaretler örneklerin işlendiğini gösterir. Öğrenme düzeyi ayrıca doğrulanmadı.
 
 ## 14. Çalışma Yöntemi
 

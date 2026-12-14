@@ -1,83 +1,147 @@
 # NovaShop
 
-NovaShop, Flutter ve Dart ile Android için geliştirilen bir **mini katalog uygulamasıdır**. Kullanıcılar 22 ürünü inceleyebilir, ada ve kategoriye göre arayabilir, ürün detayından adet seçebilir ve sepetlerini düzenleyebilir. Ürün verileri ve görseller uygulamayla birlikte gelir. Katalog çevrimdışı çalışır.
+NovaShop, Android’de 22 ürünü internet bağlantısı olmadan inceleyebileceğiniz bir mini katalog uygulamasıdır. Ürünleri arayabilir, fiyatlarını karşılaştırabilir ve sepetinizi düzenleyebilirsiniz. Sepet uygulama yeniden başlatıldığında sıfırlanır. Gerçek sipariş veya ödeme işlemi yapılmaz.
 
-**[Kod mimarisini sıfırdan öğren →](docs/KOD_MIMARISI.md)**
+**[Sıfırdan kurulum ve çalıştırma rehberine git](#kurulum)**
 
-## Ekran görüntüleri
+## 1. Ana sayfa
 
-| Ana sayfa | Katalog | Telefon filtresi |
-| :---: | :---: | :---: |
-| ![Ana sayfa](docs/screenshots/home.png) | ![Ürün kataloğu](docs/screenshots/catalog.png) | ![Telefon kategorisi](docs/screenshots/filter.png) |
-| **Ürün detayı** | **Sepet** | **Boş sepet** |
-| ![iPhone 15 Pro detayı](docs/screenshots/detail.png) | ![Sepet toplamı](docs/screenshots/cart_items.png) | ![Boş sepet](docs/screenshots/cart.png) |
+NovaShop’u açtığınızda **Öne çıkanlar** ve **Senin için** bölümlerinde farklı kategorilerden ürünler görürsünüz. Bir ürüne dokunarak detaylarını inceleyebilir, arama çubuğuna ürün adını yazabilir veya **Tümünü gör** ile kataloğu açabilirsiniz.
 
-## Uygulamada neler var?
+<p align="center">
+  <a href="docs/screenshots/home.png"><img src="docs/screenshots/home.png" width="250" alt="Ana sayfada kategori kısayolları ve öne çıkan ürünler"></a>
+</p>
 
-| Ekran | Yapılabilecekler |
-| --- | --- |
-| Ana sayfa | Arama yapma, kategori kısayollarıyla kataloğu açma, fotoğraflı ürünleri inceleme ve sepete erişme |
-| Katalog | Ürün adına göre arama, kategori filtresi, kartlı ızgara ve liste arasında geçiş |
-| Ürün detayı | Görseli, açıklamayı, fiyatı ve stoğu inceleme, adet seçerek sepete ekleme |
-| Sepet | Adet değiştirme, ürün çıkarma, TL ve USD toplamlarını ayrı görme |
+## 2. Ürün kataloğu
 
-Sepet bellekte tutulur ve uygulama yeniden başlatıldığında sıfırlanır. Ödeme ve sipariş işlemleri kapsam dışıdır.
+Katalogda her kartta ürünün görseli, adı ve fiyatı yer alır. Sağ üstteki simgeye dokunarak iki sütunlu kart görünümü ile liste görünümü arasında geçiş yapabilirsiniz.
 
-## Geliştirme ortamı
+<p align="center">
+  <a href="docs/screenshots/catalog.png"><img src="docs/screenshots/catalog.png" width="250" alt="Ürünlerin fotoğraf, ad ve fiyatlarıyla iki sütunda gösterildiği katalog"></a>
+</p>
 
-| Bileşen | Kullanılan sürüm veya yapı |
-| --- | --- |
-| Flutter | 3.50.3 Stable |
-| Dart | 3.14.3 |
-| Uygulama | 1.0.0+1 |
-| Test cihazı | Android 16 emülatörü, API 36 |
-| Arayüz | Material 3, sistem tercihine göre açık ve koyu tema |
-| Bağımlılıklar | Flutter SDK ve testler için SDK içindeki `flutter_test` |
+## 3. Arama ve kategori filtresi
 
-## Android'de çalıştırma
+Kategorilerden **Telefon** seçildiğinde katalogda yalnızca telefonlar görünür. Arama çubuğuna “Pro” yazarsanız sonuçlar bu kategoride adında “Pro” geçen modellerle sınırlanır. Tüm ürünlere dönmek için arama metnini silip **Tümü** seçeneğine dokunabilirsiniz.
 
-1. Flutter SDK ve Android SDK'nın kurulu olduğundan emin olun. Android Studio'da **Device Manager** üzerinden bir emülatör başlatın veya USB hata ayıklaması açık bir Android cihaz bağlayın.
-2. [GitHub deposunu](https://github.com/NecipKubilay/nova_shop) ZIP olarak indirip çıkarın veya `git clone https://github.com/NecipKubilay/nova_shop.git` komutuyla klonlayın. VS Code'da [pubspec.yaml](pubspec.yaml) dosyasının bulunduğu klasörü açın.
-3. Bu klasörde bir terminal açıp aşağıdaki komutları sırayla çalıştırın.
+<p align="center">
+  <a href="docs/screenshots/filter.png"><img src="docs/screenshots/filter.png" width="250" alt="Telefon kategorisi seçildiğinde listelenen iPhone modelleri"></a>
+</p>
+
+## 4. Ürün detayı
+
+Bir ürün kartına dokunduğunuzda ürünün büyük görseli, açıklaması, birim fiyatı ve stok bilgisi açılır. Sayfayı aşağı kaydırıp **+** ve **−** düğmeleriyle adedi değiştirdiğinizde toplam tutar güncellenir. **Sepete ekle** düğmesiyle seçtiğiniz miktarı sepete aktarabilirsiniz.
+
+<p align="center">
+  <a href="docs/screenshots/detail.png"><img src="docs/screenshots/detail.png" width="250" alt="iPhone 15 Pro görseli, açıklaması, fiyatı ve stok bilgisi"></a>
+</p>
+
+## 5. Sepetim
+
+Sepette ürünlerin adetlerini değiştirebilir veya çöp kutusu simgesiyle bir ürünü tamamen çıkarabilirsiniz. Her değişiklikte sepet toplamı güncellenir. Sepetinizde hem TL hem de USD ile fiyatlandırılan ürünler varsa her para biriminin toplamı ayrı gösterilir.
+
+<p align="center">
+  <a href="docs/screenshots/cart_items.png"><img src="docs/screenshots/cart_items.png" width="250" alt="Sepette bir adet iPhone 15 Pro ve 999,00 USD toplam tutar"></a>
+</p>
+
+## 6. Boş sepet
+
+Henüz ürün eklemediğinizde veya son ürünü çıkardığınızda **Sepetin boş** mesajı görünür. **Alışverişe devam et** düğmesi sizi önceki ekrana götürür. Alt menüdeki **Katalog** seçeneğiyle de ürünlere dönebilirsiniz.
+
+<p align="center">
+  <a href="docs/screenshots/cart.png"><img src="docs/screenshots/cart.png" width="250" alt="Sepetin boş mesajı ve Alışverişe devam et düğmesi"></a>
+</p>
+
+<a id="kurulum"></a>
+
+## Sıfırdan kurulum ve çalıştırma
+
+Bu rehber Windows’ta PowerShell ve VS Code kullanarak NovaShop’u bir Android emülatöründe veya telefonda çalıştırmayı anlatır. Proje **Flutter 3.50.3 Stable** ve **Dart 3.14.3** ile geliştirildi. İlk kurulum ve derleme için internet bağlantısı gerekir.
+
+Flutter ve Android ortamınız hazırsa [projeyi indirme adımına](#4-projeyi-indirin) geçebilirsiniz.
+
+### 1. Flutter ve VS Code’u kurun
+
+1. [Git for Windows](https://git-scm.com/download/win) ve [Visual Studio Code](https://code.visualstudio.com/download) uygulamalarını kurun.
+2. VS Code’da `Ctrl + Shift + X` ile eklentileri açın. **Dart Code** tarafından yayımlanan **Flutter** eklentisini kurun. Dart eklentisi de birlikte kurulur.
+3. `Ctrl + Shift + P` ile komut paletini açıp **Flutter: New Project** komutunu seçin. SDK konumu sorulduğunda **Download SDK** seçeneğine basın.
+4. Kullanıcı hesabınızın yazma izni olan bir klasör seçin. **Clone Flutter** ile indirmeyi başlatın. Ardından **Add SDK to PATH** seçeneğini kullanın. Proje şablonu ekranını `Esc` ile kapatın. NovaShop’un mevcut dosyalarını kullanacağız.
+5. VS Code’u ve açık terminalleri kapatıp yeniden açın. **Terminal → New Terminal** menüsünden bir PowerShell terminali açın.
 
 ```powershell
-flutter doctor
+git --version
+flutter --version
+```
+
+İki komut da sürüm bilgisi göstermelidir. Flutter SDK, Dart’ı da içerir. [pubspec.yaml](pubspec.yaml) dosyasındaki `^3.14.3` koşulu Dart 3.14.3 veya daha yeni bir Dart 3 sürümü gerektirir.
+
+[Flutter’ın resmî VS Code kurulum rehberi](https://docs.flutter.dev/install/with-vs-code)
+
+### 2. Android geliştirme araçlarını hazırlayın
+
+[Android Studio](https://developer.android.com/studio) uygulamasını kurup ilk açılıştaki kurulum sihirbazını tamamlayın. Karşılama ekranında **More Actions → SDK Manager** yolunu izleyin. Bir proje açıksa **Tools → SDK Manager** menüsünü kullanın.
+
+- **SDK Platforms** sekmesinde Android 16 (API 36) platformunu seçin.
+- **SDK Tools** sekmesinde Android SDK Build-Tools, Android SDK Command-line Tools, Android SDK Platform-Tools, Android Emulator, CMake ve NDK (Side by side) bileşenlerini seçin.
+- **Apply** ile kurulumu tamamlayın.
+
+PowerShell’de ilk komutu çalıştırın ve lisansları okuyup kabul edin. Ardından ikinci komutla kurulumu kontrol edin.
+
+```powershell
+flutter doctor --android-licenses
+flutter doctor -v
+```
+
+Çıktıda özellikle **Flutter** ve **Android toolchain** satırlarını kontrol edin. Yalnızca Android için çalışıyorsanız Windows masaüstü geliştirmesine ait Visual Studio uyarısı bu adımı engellemez.
+
+[Flutter’ın resmî Android kurulum rehberi](https://docs.flutter.dev/platform-integration/android/setup)
+
+### 3. Bir Android cihaz hazırlayın
+
+Aşağıdaki iki seçenekten birini kullanın.
+
+**Emülatörle çalıştırmak için** Android Studio’nun karşılama ekranında **More Actions → Virtual Device Manager** menüsünü açın. Bir proje açıksa **Tools → Device Manager** yolunu izleyin. **Create Virtual Device** ile bir telefon modeli seçin. Android 16 (API 36) sistem görüntüsünü indirip **Finish** ile cihazı oluşturun. Cihazın yanındaki ▶ düğmesine basın ve Android ana ekranı açılana kadar bekleyin.
+
+**Kendi telefonunuzda çalıştırmak için** geliştirici seçeneklerinden USB hata ayıklamayı açın. Telefonunuzu veri aktarabilen bir USB kablosuyla bilgisayara bağlayın. Telefonda çıkan hata ayıklama iznini kendi bilgisayarınız için onaylayın.
+
+### 4. Projeyi indirin
+
+PowerShell’de projeyi saklamak istediğiniz klasörü açın ve şu komutları çalıştırın.
+
+```powershell
+git clone https://github.com/NecipKubilay/nova_shop.git
+cd nova_shop
+```
+
+Alternatif olarak GitHub’da **Code → Download ZIP** seçeneğiyle projeyi indirip arşivi çıkarabilirsiniz. Bu durumda klonlama komutlarını atlayın.
+
+VS Code’da **File → Open Folder** ile içinde `pubspec.yaml`, `lib` ve `assets` bulunan klasörü açın. **Terminal → New Terminal** ile bu klasörde bir terminal başlatın.
+
+### 5. Bağımlılıkları hazırlayın ve uygulamayı başlatın
+
+```powershell
 flutter pub get
 flutter devices
 ```
 
-4. Android cihazın kimliğini `flutter devices` çıktısından bulun. Örneğin cihaz kimliği `emulator-5554` ise şu komutu çalıştırın.
+İlk komut projenin bağımlılıklarını hazırlar. İkinci komut bağlı cihazları listeler. Android satırındaki cihaz kimliğini bulun. Örneğin kimlik `emulator-5554` ise şu komutu çalıştırın.
 
 ```powershell
 flutter run -d emulator-5554
 ```
 
-Cihaz kimliği farklıysa komuttaki `emulator-5554` değerini değiştirin. İlk kurulum ve derleme için internet erişimi gerekebilir.
+Cihazınızın kimliği farklıysa komuttaki `emulator-5554` değerini değiştirin. İlk derlemede Gradle gerekli dosyaları indirirken birkaç dakika bekleyebilirsiniz.
 
-### İlk kullanım kontrolü
+**NovaShop açıldığında** ana sayfadaki arama alanını, kategorileri ve ürün kartlarını görmelisiniz. **Telefon** kategorisine dokunarak filtrelenmiş kataloğu açabilirsiniz. Uygulamayı durdurmak için terminalde `q` tuşuna basın.
 
-**Katalog → Kulaklık** yolunu izleyin. **+** düğmesine bir kez dokunun ve **Sepete ekle** düğmesine basın. Sağ üstteki sepet simgesini açtığınızda iki adet kulaklık için **259,80 TL** görmelisiniz. Çöp kutusu simgesine dokunduğunuzda boş sepet ekranı açılır.
+<details>
+<summary>Kurulum sırasında sorun yaşarsanız</summary>
 
-## Test ve derleme
-
-Proje kökünde aşağıdaki komutları ayrı ayrı çalıştırabilirsiniz.
-
-| Komut | İşlev |
+| Sorun | Çözüm |
 | --- | --- |
-| `flutter test` | Model, veri okuma, ekran, navigasyon ve sepet testlerini çalıştırır. |
-| `flutter analyze` | Statik kod analizi yapar. |
-| `flutter build apk --release` | Android APK dosyasını oluşturur. |
+| PowerShell `flutter` komutunu tanımıyor | Flutter SDK’nın `bin` klasörünün Windows kullanıcı değişkenlerindeki `Path` listesine eklendiğini kontrol edin. VS Code’u yeniden açın. |
+| `No pubspec.yaml file found` mesajı çıkıyor | Terminalde `Get-Location` ile bulunduğunuz klasörü kontrol edin. `pubspec.yaml` dosyasının yer aldığı klasöre geçin. |
+| Android cihaz listede görünmüyor | Emülatörün tamamen açıldığını veya telefonda USB izninin verildiğini kontrol edip `flutter devices` komutunu tekrar çalıştırın. |
+| Android lisansları kabul edilemiyor | SDK Manager’da Android SDK Command-line Tools bileşenini kurup `flutter doctor --android-licenses` komutunu tekrarlayın. |
 
-13 Aralık 2026 doğrulamasında 26 test geçti. Analiz, `material.dart` için 11 kullanımdan kaldırma bildirimi verdi. Eğitim yönergesindeki paket kısıtı gereği SDK'nın Material kütüphanesi kullanılıyor.
-
-APK çıktısı `build/app/outputs/flutter-apk/app-release.apk` konumundadır. Mevcut Android yapılandırması yerel denemeler için debug anahtarıyla imzalar.
-
-## Veri ve görsel kaynakları
-
-- [WantAPI ürün verileri](https://wantapi.com/products.php) üzerinden alınan 20 ürünün fiyatları USD olarak korundu. Kategoriler ürün türünden türetildi ve her ürüne eğitim amacıyla üç adet stok verildi.
-- Kulaklık ve klavye, TL fiyatlı iki eğitim örneğidir. Para birimleri arasında kur dönüşümü yapılmaz.
-- [Banner](https://wantapi.com/assets/banner.png) ve ürün görselleri [assets/images](assets/images) altında, ürün kayıtları [products.json](assets/data/products.json) dosyasında bulunur.
-
-## Kaynak kodu
-
-Uygulama [main.dart](lib/main.dart) ile başlar. [app.dart](lib/app.dart) tema, yönlendirme ve ortak sepet durumunu yönetir. Bir ürünün JSON dosyasından ekrana ve sepete nasıl ulaştığını [mimari rehberindeki](docs/KOD_MIMARISI.md) örnek üzerinden takip edebilirsiniz.
+</details>

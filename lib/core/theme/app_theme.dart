@@ -25,7 +25,10 @@ abstract final class AppTheme {
       appBarTheme: AppBarThemeData(
         centerTitle: false,
         backgroundColor: colors.surfaceContainerLow,
-        titleTextStyle: text.titleLarge?.copyWith(color: colors.primary),
+        titleTextStyle: text.titleLarge?.copyWith(
+          fontSize: 20,
+          color: colors.primary,
+        ),
       ),
       cardTheme: CardThemeData(
         color: colors.surface,
